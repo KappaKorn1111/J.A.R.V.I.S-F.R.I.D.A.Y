@@ -7,13 +7,17 @@ name = "jarvis-friday-backend"
 version = "0.1.0"
 description = "Local development foundation for J.A.R.V.I.S. and F.R.I.D.A.Y."
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = ["fastapi==0.168.5", "pydantic-settings==2.16.4", "uvicorn==0.58.0"]
 
 [project.optional-dependencies]
-dev = ["ruff==0.17.8", "mypy==2.5.0"]
+dev = ["ruff==0.17.8", "mypy==2.5.0", "httpx==0.29.0"]
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["jarvis_friday", "app", "app.api", "app.domain", "app.services", "app.repositories", "app.adapters", "app.observability"]
+
+[tool.setuptools.package-dir]
+jarvis_friday = "src/jarvis_friday"
+app = "app"
 
 [tool.ruff]
 target-version = "py312"
@@ -25,4 +29,4 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-packages = ["jarvis_friday"]
+packages = ["jarvis_friday", "app"]
